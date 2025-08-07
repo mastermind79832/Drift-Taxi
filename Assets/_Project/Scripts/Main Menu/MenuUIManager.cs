@@ -14,7 +14,7 @@ namespace Echo.Menu
 		[SerializeField] private LevelSelectionButton m_LevelSelectionButtonPrefab;
 		[SerializeField] private Transform m_LevelSelectionParent;
 
-		internal void StartService(PlayerSaveData saveData, LevelData[] levelDataList)
+		internal void StartService(PlayerSaveData saveData, LevelDataSO[] levelDataList)
 		{
 			SetupDataUI(saveData.TotalDriftScore, saveData.Money);
 			SetUpLevelSelectionUI(saveData.LevelDataList, levelDataList);
@@ -25,10 +25,10 @@ namespace Echo.Menu
 			m_DriftScoreText.text = totalDriftScore.ToString();
 			m_MoneyText.text = money.ToString();
 		}
-		private void SetUpLevelSelectionUI(LevelSaveData[] levelSaveDataList, LevelData[] levelDataList)
+		private void SetUpLevelSelectionUI(LevelSaveData[] levelSaveDataList, LevelDataSO[] levelDataList)
 		{
 			LevelSelectionButton newButton;
-			foreach (LevelData levelData in levelDataList)
+			foreach (LevelDataSO levelData in levelDataList)
 			{
 				newButton = CreateLevelSelectionButton();
 				newButton.SetUpLevelData(levelData);

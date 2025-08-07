@@ -17,7 +17,7 @@ namespace Echo
 
         private int m_LevelIndex;
 
-        public void SetUpLevelData(LevelData levelData)
+        public void SetUpLevelData(LevelDataSO levelData)
         {
             m_LevelImage.sprite = levelData.LevelImage;
             m_LevelTitle.text = levelData.LevelName;

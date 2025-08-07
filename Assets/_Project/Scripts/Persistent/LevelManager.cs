@@ -7,8 +7,8 @@ namespace Echo.Persistant
 	public class LevelManager : MonoBehaviour
 	{
 
-		[SerializeField] private LevelData[] m_LevelDataList;
-		public LevelData[] LevelDataList { get { return m_LevelDataList; } }
+		[SerializeField] private LevelDataListSO m_levelDataListSO;
+		public LevelDataSO[] LevelDataList { get { return m_levelDataListSO.LevelDatas; } }
 
 		internal void Initialize()
 		{
@@ -18,7 +18,7 @@ namespace Echo.Persistant
 		// function that gets if the level is unlocked and updated the player save data
 		public void UpdateLevelData(int levelNumber, bool isUnlocked, int highestScore)
 		{
-			LevelData levelData = Array.Find(m_LevelDataList, x => x.LevelNumber == levelNumber);
+			LevelDataSO levelData = Array.Find(LevelDataList, x => x.LevelNumber == levelNumber);
 
 			if (levelData.LevelNumber == 0)
 			{

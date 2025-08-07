@@ -1,86 +1,9 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class TopDownCarController : MonoBehaviour
 {
-	//public float speedForce = 15f;
-	//public float torqueForce = -200f;
-	//public float driftFactorSticky = 0.9f;
-	//public float driftFactorSlippy = 1;
-	//public float maxStickyVelocity = 2.5f;
-	//public float minSlippyVelocity = 1.5f; // <--- Exercise for the viewer
-	//public float maxSpeed = 15f; // Maximum speed of the car
-
-	//// Use this for initialization
-	//void Start()
-	//{
-
-	//}
-
-	//void Update()
-	//{
-	//	// check for button up/down here, then set a bool that you will use in FixedUpdate
-	//}
-
-	//// Update is called once per frame
-	//void FixedUpdate()
-	//{
-
-
-	//	Rigidbody2D rb = GetComponent<Rigidbody2D>();
-
-	//	Debug.Log(RightVelocity().magnitude);
-
-	//	float driftFactor = driftFactorSticky;
-	//	if (RightVelocity().magnitude > maxStickyVelocity)
-	//	{
-	//		driftFactor = driftFactorSlippy;
-	//	}
-
-	//	rb.linearVelocity = ForwardVelocity() + RightVelocity() * driftFactor;
-
-	//	if (Input.GetAxisRaw("Vertical") > 0)
-	//	{
-	//		rb.AddForce(transform.up * speedForce);
-
-	//		// Consider using rb.AddForceAtPosition to apply force twice, at the position
-	//		// of the rear tires/tyres
-	//	}
-	//	if (Input.GetAxisRaw("Vertical") < 0)
-	//	{
-	//		rb.AddForce(transform.up * -speedForce / 2f);
-
-	//		// Consider using rb.AddForceAtPosition to apply force twice, at the position
-	//		// of the rear tires/tyres
-	//	}
-
-	//	// If you are using positional wheels in your physics, then you probably
-	//	// instead of adding angular momentum or torque, you'll instead want
-	//	// to add left/right Force at the position of the two front tire/types
-	//	// proportional to your current forward speed (you are converting some
-	//	// forward speed into sideway force)
-	//	float tf = Mathf.Lerp(0, torqueForce, rb.linearVelocity.magnitude / 2);
-	//	rb.angularVelocity = Input.GetAxis("Horizontal") * tf;
-
-	//	// Clamp the speed to the maximum speed
-	//	if (rb.linearVelocity.magnitude > maxSpeed)
-	//	{
-	//		rb.linearVelocity = rb.linearVelocity.normalized * maxSpeed;
-	//	}
-
-	//}
-
-	//Vector2 ForwardVelocity()
-	//{
-	//	return transform.up * Vector2.Dot(GetComponent<Rigidbody2D>().linearVelocity, transform.up);
-	//}
-
-	//Vector2 RightVelocity()
-	//{
-	//	return transform.right * Vector2.Dot(GetComponent<Rigidbody2D>().linearVelocity, transform.right);
-	//}
-
-
 	[Header("References")]
 	[Tooltip("Child transform that holds the car art/sprite.")]
 	public Transform carSprite;   // assign your child sprite here
@@ -134,13 +57,25 @@ public class TopDownCarController : MonoBehaviour
 		// Drift hold-to-drift (press to start, release to stop)
 		if (Input.GetKeyDown(KeyCode.Space))
 		{
-			drifting = !drifting;
-			BreakLight.SetActive(drifting);
-
-			if(drifting) Smoke.Play();
-			else Smoke.Stop();
+			SetDriftState(!drifting);
 		}
 		//drifting = !Input.GetKeyUp(KeyCode.Space);
+	}
+
+	private void SetDriftState(bool driftActive)
+	{ 
+		drifting = driftActive;
+
+		if (!driftActive)
+		{
+			carSprite.localRotation = Quaternion.identity; // reset sprite rotation
+			transform.up = carSprite.transform.up;
+		}
+		// Fx
+		BreakLight.SetActive(driftActive);
+
+		if (driftActive) Smoke.Play();
+		else Smoke.Stop();
 	}
 
 	void FixedUpdate()
@@ -156,6 +91,7 @@ public class TopDownCarController : MonoBehaviour
 		{
 			// Simple brake: apply force opposite current forward direction
 			rb.AddForce(-forward * (Mathf.Abs(throttle) * brakeForce), ForceMode2D.Force);
+			SetDriftState(false);
 		}
 
 		// Cap speed (keeps arcade feel)
@@ -185,6 +121,13 @@ public class TopDownCarController : MonoBehaviour
 			spriteYaw = Mathf.Lerp(spriteYaw, targetYaw, 1f - Mathf.Exp(-visualSmooth * Time.fixedDeltaTime));
 			carSprite.localRotation = Quaternion.Euler(0f, 0f, spriteYaw);
 		}
+
+
+
 	}
 
+	private void OnCollisionEnter2D(Collision2D collision)
+	{
+		SetDriftState(false);
+	}
 }

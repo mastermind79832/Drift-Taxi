@@ -223,23 +223,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24e274738f8e130498f342595e3499d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_LevelDataList:
-  - LevelNumber: 1
-    LevelImage: {fileID: -8158202000736417781, guid: 72822064fc9351449a6f28f899530361, type: 3}
-    LevelName: Urban
-    LevelSceneIndex: 2
-  - LevelNumber: 2
-    LevelImage: {fileID: 0}
-    LevelName: Country
-    LevelSceneIndex: 3
-  - LevelNumber: 3
-    LevelImage: {fileID: 0}
-    LevelName: Dunes
-    LevelSceneIndex: 4
-  - LevelNumber: 3
-    LevelImage: {fileID: 0}
-    LevelName: Frost
-    LevelSceneIndex: 4
+  m_levelDataListSO: {fileID: 11400000, guid: 3f97ee09c85fc3a488ed125b8ceb3b28, type: 2}
 --- !u!4 &735054179
 Transform:
   m_ObjectHideFlags: 0
@@ -342,7 +326,7 @@ Transform:
   m_GameObject: {fileID: 805337533}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -504,6 +488,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   StartingSceneIndex: 1
+  LoadingScreen: {fileID: 0}
 --- !u!4 &1138002761
 Transform:
   m_ObjectHideFlags: 0
