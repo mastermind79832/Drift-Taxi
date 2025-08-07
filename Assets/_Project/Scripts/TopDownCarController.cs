@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Echo;
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -38,6 +39,8 @@ public class TopDownCarController : MonoBehaviour
 
 	public GameObject BreakLight;
 
+	public Transform NextTargetArrow;
+
 	void Awake()
 	{
 		rb = GetComponent<Rigidbody2D>();
@@ -60,6 +63,28 @@ public class TopDownCarController : MonoBehaviour
 			SetDriftState(!drifting);
 		}
 		//drifting = !Input.GetKeyUp(KeyCode.Space);
+
+		SetTargetArrowDirection();
+
+	}
+
+	private void SetTargetArrowDirection()
+	{
+		Vector2 targetPosition = NPCManager.Instance.ActiveLocation.transform.position;
+		if (NextTargetArrow != null && targetPosition != Vector2.zero)
+		{
+			Vector2 direction = (targetPosition - (Vector2)transform.position).normalized;
+			NextTargetArrow.up = direction; // set arrow direction
+			NextTargetArrow.gameObject.SetActive(true); // show arrow
+		}
+		else if (NextTargetArrow != null)
+		{
+			NextTargetArrow.gameObject.SetActive(false); // hide arrow if no target
+		}
+		else
+		{
+			Debug.LogWarning("NextTargetArrow is not assigned in the inspector.");
+		}
 	}
 
 	private void SetDriftState(bool driftActive)
